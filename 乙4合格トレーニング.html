@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b66">
+<title>乙4 合格トレーニング</title>
+<style>
+:root{--navy:#173b66;--blue:#2866a5;--bg:#f3f6fa;--ink:#172435;--muted:#66758a;--line:#dce4ee;--green:#168454;--red:#c34b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:22px 18px 25px}
+header .sub{opacity:.8;font-size:12px;letter-spacing:.08em}header h1{font-size:23px;margin:6px 0 3px}header p{margin:0;font-size:13px;opacity:.85}
+main{max-width:650px;margin:auto;padding:16px 14px 42px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-4px}
+.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:14px}
+.stat strong{display:block;font-size:23px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:7px;margin:17px 0 14px;overflow:auto}
+.tab{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:10px 14px;font-size:13px;white-space:nowrap}
+.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+h2{font-size:17px;margin:8px 0 12px}.muted{color:var(--muted);font-size:13px}
+.progress{height:7px;background:#e8edf4;border-radius:99px;overflow:hidden;margin:10px 0 16px}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.card{min-height:245px;background:white;border:1px solid var(--line);border-radius:19px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 5px 18px #1c365010;cursor:pointer;user-select:none}
+.card .tag{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:.08em}.card .question{font-size:22px;font-weight:700;line-height:1.55;margin:18px 0}.card .answer{font-size:20px;font-weight:700;line-height:1.6;color:var(--green);margin:10px 0}.card .hint{font-size:12px;color:var(--muted);margin-top:14px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:13px 12px;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}.good{background:#e6f5ed;color:#126c43}.bad{background:#fff0ef;color:#ad3939}.primary{background:var(--navy);color:white}.secondary{background:#e9eef5;color:var(--navy)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.smallbtn{padding:9px 12px;font-size:12px}
+.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.listitem strong{font-size:14px}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:#eef2f7;color:#59697c}.pill.goodpill{background:#e6f5ed;color:#126c43}.pill.badpill{background:#fff0ef;color:#ad3939}
+.hidden{display:none!important}.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+footer{text-align:center;color:#8491a2;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="sub">HAZARDOUS MATERIALS · CLASS 4</div><h1>乙4 合格トレーニング</h1><p>危険物取扱者 乙種第4類｜暗記カード</p></header>
+<main>
+<section class="stats">
+ <div class="stat"><strong id="totalCount">10</strong><span>収録カード</span></div>
+ <div class="stat"><strong id="knownCount">0</strong><span>覚えたカード</span></div>
+ <div class="stat"><strong id="weakCount">10</strong><span>復習カード</span></div>
+</section>
+<nav class="tabs">
+ <button class="tab active" data-view="study">カード学習</button>
+ <button class="tab" data-view="weak">苦手だけ復習</button>
+ <button class="tab" data-view="progress">学習記録</button>
+</nav>
+<section id="studyView">
+ <div class="row"><h2 id="deckTitle">基礎計算① 単位・密度・比重</h2><span class="muted" id="counter">1 / 10</span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="card" id="flashcard" role="button" tabindex="0" aria-label="カードをタップして答えを表示">
+  <div class="tag" id="sideTag">QUESTION</div><div class="question" id="front"></div><div class="answer hidden" id="back"></div><div class="hint" id="tapHint">タップして答えを見る</div>
+ </div>
+ <div class="actions">
+  <button class="bad" id="missBtn" disabled>× まだ苦手</button>
+  <button class="good" id="knownBtn" disabled>✓ 覚えた</button>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="secondary smallbtn" id="prevBtn">← 前へ</button><button class="secondary smallbtn" id="shuffleBtn">順番をシャッフル</button><button class="secondary smallbtn" id="nextBtn">次へ →</button></div>
+ <p class="muted" style="text-align:center;margin-top:13px">答えを確認してから「覚えた」または「まだ苦手」を選ぼう。</p>
+</section>
+<section id="weakView" class="hidden">
+ <div class="row"><h2>苦手カードの復習</h2><span class="pill badpill" id="weakLabel">0枚</span></div>
+ <p class="muted">「まだ苦手」にしたカードをまとめて復習できるよ。</p>
+ <button class="primary" id="startWeak" style="width:100%;margin:10px 0 14px">苦手カードを復習する</button>
+ <div id="weakList" class="panel"></div>
+</section>
+<section id="progressView" class="hidden">
+ <h2>学習記録</h2>
+ <div class="panel">
+  <div class="row"><span>覚えたカード</span><strong id="pKnown">0 / 10</strong></div>
+  <div class="progress"><div id="pBar"></div></div>
+  <div class="row"><span>苦手カード</span><strong id="pWeak">10枚</strong></div>
+  <div class="row" style="margin-top:9px"><span>これまでの回答回数</span><strong id="pReviews">0回</strong></div>
+ </div>
+ <h2 style="margin-top:18px">カード別の状況</h2><div class="panel" id="progressList"></div>
+ <button class="secondary" id="resetBtn" style="width:100%;margin-top:14px">学習記録をリセット</button>
+ <p class="muted">記録はこの端末・ブラウザ内に保存されます。Safariの履歴やWebサイトデータを消去すると記録も消える場合があります。</p>
+</section>
+</main>
+<footer>乙4 合格トレーニング · 学習用の補助教材です</footer>
+<script>
+const cards=[
+{q:"1kgは何g？",a:"1,000g"},
+{q:"1Lは何cm³？",a:"1,000cm³"},
+{q:"密度を求める公式は？",a:"質量 ÷ 体積"},
+{q:"質量を求める公式は？",a:"密度 × 体積"},
+{q:"体積を求める公式は？",a:"質量 ÷ 密度"},
+{q:"水の密度は約何g/cm³？",a:"約1g/cm³"},
+{q:"比重0.8の液体は水より重い？軽い？",a:"水より軽い。非水溶性なら水に浮く。"},
+{q:"比重1.2の非水溶性液体は水に浮く？沈む？",a:"水より重いため沈む。"},
+{q:"密度0.8g/cm³、体積500cm³。質量は？",a:"0.8 × 500 ＝ 400g"},
+{q:"質量1.2kg、体積1,500cm³。密度は？",a:"1,200 ÷ 1,500 ＝ 0.8g/cm³"}
+];
+const STORE="乙4合格トレーニング_v1";
+let records={};try{records=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){records={}}
+let order=cards.map((_,i)=>i),idx=0,revealed=false,mode="all";
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem(STORE,JSON.stringify(records));renderStats()}
+function status(i){return records[i]?.status||"new"}
+function review(i,s){let r=records[i]||{reviews:0};r.status=s;r.reviews=(r.reviews||0)+1;r.last=Date.now();records[i]=r;save();next()}
+function renderStats(){
+ const known=cards.filter((_,i)=>status(i)==="known").length;
+ const weak=cards.filter((_,i)=>status(i)!=="known").length;
+ $("totalCount").textContent=cards.length;$("knownCount").textContent=known;$("weakCount").textContent=weak;$("weakLabel").textContent=weak+"枚";
+ $("pKnown").textContent=known+" / "+cards.length;$("pWeak").textContent=weak+"枚";
+ $("pReviews").textContent=Object.values(records).reduce((n,r)=>n+(r.reviews||0),0)+"回";
+ $("pBar").style.width=(known/cards.length*100)+"%";
+ $("weakList").innerHTML=cards.map((c,i)=>({c,i})).filter(x=>status(x.i)!=="known").map(x=>`<div class="listitem row"><strong>${x.c.q}</strong><span class="pill ${status(x.i)==="weak"?"badpill":""}">${status(x.i)==="weak"?"苦手":"未学習"}</span></div>`).join("")||'<div class="empty">苦手カードはありません。いい調子！</div>';
+ $("progressList").innerHTML=cards.map((c,i)=>`<div class="listitem row"><strong>${i+1}. ${c.q}</strong><span class="pill ${status(i)==="known"?"goodpill":status(i)==="weak"?"badpill":""}">${status(i)==="known"?"覚えた":status(i)==="weak"?"苦手":"未学習"}</span></div>`).join("");
+}
+function current(){return order[idx]}
+function render(){
+ if(!order.length){$("front").textContent="復習するカードがありません";$("back").classList.add("hidden");$("tapHint").textContent="";$("counter").textContent="0 / 0";$("bar").style.width="0%";$("missBtn").disabled=true;$("knownBtn").disabled=true;return}
+ const i=current(),c=cards[i];$("front").textContent=c.q;$("back").textContent=c.a;$("back").classList.toggle("hidden",!revealed);
+ $("sideTag").textContent=revealed?"ANSWER":"QUESTION";$("tapHint").textContent=revealed?"回答を選んで次へ":"タップして答えを見る";
+ $("counter").textContent=(idx+1)+" / "+order.length;$("bar").style.width=((idx+1)/order.length*100)+"%";
+ $("missBtn").disabled=!revealed;$("knownBtn").disabled=!revealed;
+}
+function next(){idx=(idx+1)%Math.max(order.length,1);revealed=false;render()}
+$("flashcard").addEventListener("click",()=>{if(!order.length)return;revealed=!revealed;render()});
+$("flashcard").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealed=!revealed;render()}});
+$("knownBtn").onclick=()=>review(current(),"known");$("missBtn").onclick=()=>review(current(),"weak");
+$("nextBtn").onclick=next;$("prevBtn").onclick=()=>{idx=(idx-1+order.length)%order.length;revealed=false;render()};
+$("shuffleBtn").onclick=()=>{order.sort(()=>Math.random()-.5);idx=0;revealed=false;render()};
+$("startWeak").onclick=()=>{mode="weak";order=cards.map((_,i)=>i).filter(i=>status(i)!=="known");idx=0;revealed=false;show("study");render()};
+function show(view){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===view));["study","weak","progress"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));if(view==="study"){mode="all";order=cards.map((_,i)=>i);idx=Math.min(idx,order.length-1);render()}}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$("resetBtn").onclick=()=>{if(confirm("すべての学習記録を消去しますか？")){records={};save();renderStats();render()}};
+renderStats();render();
+</script>
+</body></html>
